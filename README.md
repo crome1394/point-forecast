@@ -1,14 +1,10 @@
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Point Forecast icon" width="120" />
-</p>
+# Point Forecast
 
-<h1 align="center">Point Forecast</h1>
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" align="right" alt="">
 
-<p align="center">
-  <strong>U.S. National Weather Service point forecasts</strong> on Android: clear, private, and fully open source.
-</p>
+**U.S. National Weather Service point forecasts** on Android: clear, private, and fully open source.
 
-<p align="center">
+<p>
   <a href="https://f-droid.org/packages/com.crome.forecastpoint/"><img src="https://img.shields.io/f-droid/v/com.crome.forecastpoint?logo=f-droid&label=F-Droid&color=1976D2" alt="F-Droid" /></a>
   <a href="https://github.com/crome1394/point-forecast/releases/latest"><img src="https://img.shields.io/github/v/release/crome1394/point-forecast?logo=github&label=GitHub&color=FF8F00" alt="GitHub release" /></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+" />
@@ -17,7 +13,7 @@
   <a href="https://buymeacoffee.com/crome1394"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=000000" alt="Buy Me a Coffee" /></a>
 </p>
 
-<p align="center">
+<p>
   <a href="https://f-droid.org/packages/com.crome.forecastpoint/"><img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60" /></a>
 </p>
 
