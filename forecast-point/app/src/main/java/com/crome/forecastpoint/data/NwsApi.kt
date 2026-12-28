@@ -565,8 +565,8 @@ class NwsApi(
                         headline = headline,
                         severity = severity,
                         urgency = urgency,
-                        description = desc?.take(1200),
-                        instruction = instruction?.take(800),
+                        description = desc,
+                        instruction = instruction,
                         url = id, // NWS id URL often works in browser
                     ),
                 )
