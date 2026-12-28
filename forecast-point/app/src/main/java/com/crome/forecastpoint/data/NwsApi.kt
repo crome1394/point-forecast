@@ -552,11 +552,11 @@ class NwsApi(
                 if (isNonAlertProduct(event)) continue
                 val messageType = props.optString("messageType")
                 if (messageType.equals("Cancel", ignoreCase = true)) continue
-                val desc = props.optString("description").takeIf { it.isNotBlank() }
-                val instruction = props.optString("instruction").takeIf { it.isNotBlank() }
-                val headline = props.optString("headline").takeIf { it.isNotBlank() }
-                val severity = props.optString("severity").takeIf { it.isNotBlank() }
-                val urgency = props.optString("urgency").takeIf { it.isNotBlank() }
+                val desc = props.textOrNull("description")
+                val instruction = props.textOrNull("instruction")
+                val headline = props.textOrNull("headline")
+                val severity = props.textOrNull("severity")
+                val urgency = props.textOrNull("urgency")
                 val id = props.optString("id").takeIf { it.isNotBlank() }
                     ?: feature.optString("id").takeIf { it.isNotBlank() }
                 add(

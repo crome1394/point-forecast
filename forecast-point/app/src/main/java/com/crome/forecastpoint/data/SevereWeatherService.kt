@@ -668,13 +668,12 @@ class SevereWeatherService(
             out += ActiveAlert(
                 id = f.optString("id").ifBlank { props.optString("id") },
                 event = event,
-                headline = props.optString("headline").ifBlank { event },
-                severity = props.optString("severity").ifBlank { "—" },
+                headline = props.textOrNull("headline") ?: event,
+                severity = props.textOrNull("severity") ?: "—",
                 areaDesc = props.optString("areaDesc"),
-                onset = props.optString("onset").takeIf { it.isNotBlank() },
-                ends = props.optString("ends").ifBlank { props.optString("expires") }
-                    .takeIf { it.isNotBlank() },
-                instruction = props.optString("instruction").takeIf { it.isNotBlank() },
+                onset = props.textOrNull("onset"),
+                ends = props.textOrNull("ends") ?: props.textOrNull("expires"),
+                instruction = props.textOrNull("instruction"),
             )
         }
         return out
