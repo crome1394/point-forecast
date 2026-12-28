@@ -7,6 +7,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Updated libraries: OkHttp 4.12.1, activity-compose 1.10.1, DataStore 1.2.1, WorkManager 2.10.5, core-ktx 1.16.0, kotlinx-coroutines 1.10.2, and kotlinx-serialization 1.8.1. Removed navigation-compose, which was not used
+
 ## [1.1.14] — 2026-12-27
 
 ### Changed
