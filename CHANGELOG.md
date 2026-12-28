@@ -7,6 +7,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The menu scrolls when there are many saved cities. Before, the last city that fit was squashed, later ones were hidden, and Settings and About could disappear. Settings and About now always stay visible at the bottom
+
 ## [1.1.13] — 2026-11-21
 
 ### Changed
