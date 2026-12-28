@@ -7,6 +7,8 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.14] — 2026-12-27
+
 ### Changed
 
 - The radar button opens the radar without the hazard areas drawn over it. To show them, use the Hazards slider in the radar site's layer options

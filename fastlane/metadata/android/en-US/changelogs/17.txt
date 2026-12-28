@@ -1,0 +1,5 @@
+• The menu scrolls, so a long city list no longer hides cities, Settings or About
+• Alerts show their full text instead of being cut off
+• Hourly visibility uses the whole NWS forecast
+• The space weather "recent" chart ends now, and storms expected within hours count as upcoming
+• The radar button opens without hazard areas over the map (turn them on in its layer options)
