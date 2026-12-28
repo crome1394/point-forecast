@@ -509,7 +509,7 @@ class NwsApi(
                 }
             } ?: continue
 
-            val hours = parseIsoDurationHours(parts.getOrNull(1) ?: "PT1H").coerceAtLeast(1)
+            val hours = IsoDuration.hours(parts.getOrNull(1) ?: "PT1H").coerceAtLeast(1)
             val transformed = transform(raw)
             val perHour = if (splitAcrossHours) transformed / hours else transformed
             for (h in 0 until hours) {
@@ -519,13 +519,6 @@ class NwsApi(
             }
         }
         return out
-    }
-
-    private fun parseIsoDurationHours(duration: String): Int {
-        // PT1H, PT6H, PT2H30M → hours (round up minutes)
-        val h = Regex("(\\d+)H").find(duration)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
-        val m = Regex("(\\d+)M").find(duration)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
-        return (h + if (m > 0) 1 else 0).coerceAtLeast(1)
     }
 
     /**
