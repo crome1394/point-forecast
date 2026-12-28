@@ -10,6 +10,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The menu scrolls when there are many saved cities. Before, the last city that fit was squashed, later ones were hidden, and Settings and About could disappear. Settings and About now always stay visible at the bottom
+- Alerts show their full text. Long ones, such as flood and winter storm alerts, were cut off mid-sentence
+- Alerts without instructions no longer show "Instruction: null"
+- Hourly visibility uses the whole NWS forecast. When one value covered more than a day, most of those hours were dropped
+- The space weather "recent" chart ends now instead of running into the coming days, and the next few hours count as upcoming, including for the title bar cue
 
 ## [1.1.13] — 2026-11-21
 

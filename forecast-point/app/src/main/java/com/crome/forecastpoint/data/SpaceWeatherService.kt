@@ -45,6 +45,14 @@ class SpaceWeatherService(
         val currentSText: String? = null,
         val periods: List<Period>,
     ) {
+        /** Periods that have started, oldest first. The file also holds later estimated and predicted ones. */
+        fun recent(nowEpochMs: Long = System.currentTimeMillis()): List<Period> =
+            periods.filter { it.epochSec <= nowEpochMs / 1000L }
+
+        /** Periods still to come: SWPC labels the next hours "estimated" and later ones "predicted". */
+        fun upcoming(nowEpochMs: Long = System.currentTimeMillis()): List<Period> =
+            periods.filter { it.epochSec > nowEpochMs / 1000L }
+
         /**
          * Title-bar cue level for elevated space weather.
          * Not a system notification — only changes the sun/moon icon appearance.
@@ -68,9 +76,8 @@ class SpaceWeatherService(
             val maxNow = maxOf(gNow, rNow, sNow)
 
             val horizonSec = nowEpochMs / 1000L + forecastHorizonHours.coerceIn(1, 168) * 3600L
-            val maxPredictedG = periods
+            val maxPredictedG = upcoming(nowEpochMs)
                 .asSequence()
-                .filter { it.status.equals("Predicted", ignoreCase = true) }
                 .filter { it.epochSec <= horizonSec }
                 .maxOfOrNull { scaleNumber(it.gScale) }
                 ?: 0

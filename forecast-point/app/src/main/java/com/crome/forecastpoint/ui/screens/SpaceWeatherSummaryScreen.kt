@@ -62,11 +62,10 @@ fun SpaceWeatherSummaryScreen(
     var aboutExpanded by remember { mutableStateOf(false) }
     val latestObserved = snapshot?.periods?.lastOrNull { it.status.equals("Observed", true) }
         ?: snapshot?.periods?.lastOrNull()
-    val upcoming = snapshot?.periods
-        ?.filter { it.status.equals("Predicted", true) }
+    val upcoming = snapshot?.upcoming()
         ?.take(12)
         .orEmpty()
-    val chartPeriods = snapshot?.periods?.takeLast(24).orEmpty()
+    val chartPeriods = snapshot?.recent()?.takeLast(24).orEmpty()
     val alert = remember(snapshot, watchThreshold, activeThreshold, forecastHorizonHours) {
         snapshot?.alertLevel(
             watchMin = watchThreshold,
