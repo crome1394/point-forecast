@@ -1,8 +1,8 @@
 package com.crome.forecastpoint.util
 
-import android.util.Base64
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Base64
 import java.util.Locale
 
 /**
@@ -11,6 +11,9 @@ import java.util.Locale
  *
  * RIDGE2 stores map state as `?settings=v1_<base64(json)>` where center/location are
  * GeoJSON-style `[longitude, latitude]`.
+ *
+ * The hazards layer (colored watch and warning areas) starts hidden so the radar is easy to see.
+ * It can be turned back on there with the Hazards slider in the layer options.
  */
 object RadarUrl {
     private const val BASE = "https://radar.weather.gov/"
@@ -26,16 +29,21 @@ object RadarUrl {
             .put("location", JSONArray().put(lon).put(lat))
             .put("zoom", zoom)
 
-        val opacity = JSONObject()
-            .put("contour", 0.5)
-            .put("cross", 1)
-            .put("single", 0.6)
-            .put("rfc", 0.5)
-            .put("sat", 0.5)
-            .put("rtsa", 0.5)
+        return withSettings(agenda)
+    }
 
+    /** National view, for when no city is selected. */
+    fun generic(): String = withSettings(
+        JSONObject()
+            .put("id", "national")
+            .put("center", JSONArray().put(-95).put(37))
+            .put("location", JSONObject.NULL)
+            .put("zoom", 4),
+    )
+
+    private fun withSettings(agenda: JSONObject): String {
         val settings = JSONObject()
-            .put("agenda", agenda)
+            .put("agenda", agenda.put("layer", "bref_qcd"))
             .put("animating", false)
             .put("base", "standard")
             .put("artcc", false)
@@ -45,18 +53,10 @@ object RadarUrl {
             .put("state", false)
             .put("menu", true)
             .put("shortFusedOnly", false)
-            .put("opacity", opacity)
-            .put("layer", "bref_qcd")
-
-        val json = settings.toString()
-        val encoded = Base64.encodeToString(
-            json.toByteArray(Charsets.UTF_8),
-            Base64.NO_WRAP,
-        )
+            .put("opacity", JSONObject().put("alerts", 0))
+        val encoded = Base64.getEncoder().encodeToString(settings.toString().toByteArray(Charsets.UTF_8))
         return BASE + "?settings=v1_" + encoded
     }
-
-    fun generic(): String = BASE
 
     private fun roundCoord(value: Double): Double =
         String.format(Locale.US, "%.4f", value).toDouble()

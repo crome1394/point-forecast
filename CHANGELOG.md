@@ -7,6 +7,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The radar button opens the radar without the hazard areas drawn over it. To show them, use the Hazards slider in the radar site's layer options
+
 ### Fixed
 
 - The menu scrolls when there are many saved cities. Before, the last city that fit was squashed, later ones were hidden, and Settings and About could disappear. Settings and About now always stay visible at the bottom
