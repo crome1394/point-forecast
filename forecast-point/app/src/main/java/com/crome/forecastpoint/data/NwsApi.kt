@@ -14,6 +14,7 @@ import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -736,7 +737,7 @@ class NwsApi(
             isoDateTime = periods.firstOrNull()?.startTimeIso,
         )
         val sun = SunCalculator.times(latitude, longitude, locationTz)
-        val days = buildDays(periods, sun.sunrise, sun.sunset)
+        val days = buildDays(periods, latitude, longitude, locationTz)
         // Anchor hourly timeline to MapClick period starts — digitalJSON time/unixtime
         // labels are often wrong (e.g. "6 pm" + bad unix for data that is actually 10 pm).
         val hourlyAnchorEpochSec = periods.firstOrNull()?.startTimeIso
@@ -847,15 +848,24 @@ class NwsApi(
         }
     }
 
-    private fun buildDays(
+    internal fun buildDays(
         periods: List<ForecastPeriod>,
-        sunrise: String,
-        sunset: String,
+        latitude: Double,
+        longitude: Double,
+        timeZone: TimeZone,
     ): List<DayForecast> {
+        // Each day needs its own sun times; null (shown as "—") when the date is unknown.
+        fun sunTimes(iso: String?): SunCalculator.SunTimes? {
+            val date = parseIso(iso) ?: return null
+            val day = Calendar.getInstance(timeZone).apply { time = date }
+            return SunCalculator.times(latitude, longitude, timeZone, day)
+        }
+
         val result = mutableListOf<DayForecast>()
         var i = 0
         while (i < periods.size) {
             val p = periods[i]
+            val sun = sunTimes(p.startTimeIso)
             if (p.isDaytime) {
                 val night = periods.getOrNull(i + 1)?.takeIf { !it.isDaytime }
                 val dayName = shortDayName(p.name, p.startTimeIso)
@@ -875,8 +885,8 @@ class NwsApi(
                         }
                     },
                     iconCode = p.iconCode,
-                    sunrise = sunrise,
-                    sunset = sunset,
+                    sunrise = sun?.sunrise,
+                    sunset = sun?.sunset,
                 )
                 i += if (night != null) 2 else 1
             } else {
@@ -890,8 +900,8 @@ class NwsApi(
                     summary = p.weather.ifBlank { p.detailedForecast },
                     detailed = p.detailedForecast,
                     iconCode = p.iconCode,
-                    sunrise = sunrise,
-                    sunset = sunset,
+                    sunrise = sun?.sunrise,
+                    sunset = sun?.sunset,
                 )
                 i += 1
             }
