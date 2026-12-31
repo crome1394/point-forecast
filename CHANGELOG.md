@@ -7,6 +7,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The Forecast page shows each day's own sunrise and sunset. Before, every day showed today's times (#11)
+
 ## [1.1.14] — 2026-12-27
 
 ### Changed
