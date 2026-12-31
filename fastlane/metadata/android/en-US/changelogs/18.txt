@@ -1,0 +1,2 @@
+• The Forecast page shows each day's own sunrise and sunset instead of repeating today's
+• Sun and moon times and day length no longer show one minute early
