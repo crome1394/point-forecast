@@ -1,7 +1,6 @@
 package com.crome.forecastpoint.util
 
 import java.util.Calendar
-import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.PI
 import kotlin.math.acos
@@ -67,23 +66,9 @@ object SunCalculator {
         val rise = calc(true)
         val set = calc(false)
         return SunTimes(
-            sunrise = formatTime(rise),
-            sunset = formatTime(set),
+            sunrise = CelestialCalculator.formatTime(rise),
+            sunset = CelestialCalculator.formatTime(set),
         )
-    }
-
-    private fun formatTime(hours: Double): String {
-        if (hours.isNaN()) return "—"
-        val h24 = normalize24(hours)
-        val h = floor(h24).toInt()
-        val m = ((h24 - h) * 60).toInt().coerceIn(0, 59)
-        val ampm = if (h < 12) "AM" else "PM"
-        val h12 = when {
-            h == 0 -> 12
-            h > 12 -> h - 12
-            else -> h
-        }
-        return String.format(Locale.US, "%d:%02d %s", h12, m, ampm)
     }
 
     private fun dayOfYear(year: Int, month: Int, day: Int): Int {

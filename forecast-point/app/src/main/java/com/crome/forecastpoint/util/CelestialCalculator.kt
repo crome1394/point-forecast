@@ -11,6 +11,7 @@ import kotlin.math.atan
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tan
@@ -389,9 +390,10 @@ object CelestialCalculator {
 
     fun formatTime(hours: Double): String {
         if (hours.isNaN()) return "—"
-        val h24 = normalize24(hours)
-        val h = floor(h24).toInt()
-        val m = ((h24 - h) * 60).toInt().coerceIn(0, 59)
+        // Round: whole minutes stored as fractional hours can land just below the minute.
+        val totalMinutes = (hours * 60).roundToInt().mod(24 * 60)
+        val h = totalMinutes / 60
+        val m = totalMinutes % 60
         val ampm = if (h < 12) "AM" else "PM"
         val h12 = when {
             h == 0 -> 12
@@ -401,11 +403,10 @@ object CelestialCalculator {
         return String.format(Locale.US, "%d:%02d %s", h12, m, ampm)
     }
 
-    private fun formatDuration(hours: Double): String {
+    internal fun formatDuration(hours: Double): String {
         if (hours.isNaN()) return "—"
-        val h = floor(hours).toInt()
-        val m = ((hours - h) * 60).toInt().coerceIn(0, 59)
-        return String.format(Locale.US, "%d hr %02d min", h, m)
+        val totalMinutes = (hours * 60).roundToInt()
+        return String.format(Locale.US, "%d hr %02d min", totalMinutes / 60, totalMinutes % 60)
     }
 
     private fun dayOfYear(year: Int, month: Int, day: Int): Int {

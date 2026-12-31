@@ -10,6 +10,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The Forecast page shows each day's own sunrise and sunset. Before, every day showed today's times (#11)
+- Sun and moon times and day length no longer show one minute early. Many times were rounded down, such as 10:57 AM showing as 10:56 AM
 
 ## [1.1.14] — 2026-12-27
 
