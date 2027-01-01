@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.crome.forecastpoint"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.crome.forecastpoint"
