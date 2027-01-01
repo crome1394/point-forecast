@@ -7,9 +7,12 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.16] — 2027-01-06
+
 ### Changed
 
-- Updated libraries: OkHttp 4.12.1, activity-compose 1.10.1, DataStore 1.2.1, WorkManager 2.10.5, core-ktx 1.16.0, kotlinx-coroutines 1.10.2, and kotlinx-serialization 1.8.1. Removed navigation-compose, which was not used
+- Updated every library the app uses to its current release: Compose BOM 2026.12.00, Lifecycle 2.11.1, activity-compose 1.13.1, core-ktx 1.20.0, DataStore 1.3.0, WorkManager 2.12.0, kotlinx-coroutines 1.11.0, kotlinx-serialization 1.13.0, OkHttp 5.5.1, Coil 3.7.0, and osmdroid 6.1.20. Removed navigation-compose, which was not used
+- Updated build tools: Kotlin 2.5.0, Android Gradle plugin 9.5.3, and Gradle 9.9.4. The app now compiles against Android SDK 37.1; it still targets SDK 35 and runs on Android 8.0 and later
 
 ## [1.1.15] — 2026-12-30
 
