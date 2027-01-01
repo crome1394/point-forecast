@@ -74,7 +74,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
 
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
-    implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
     // OpenStreetMap without Google Play Services (works on Calyx)
     implementation("org.osmdroid:osmdroid-android:6.1.18")
 
